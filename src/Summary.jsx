@@ -21,7 +21,9 @@ function Summary({ transactions }) {
       </div>
       <div className="summary-card card-balance">
         <h3>Balance</h3>
-        <p className="balance-amount">${balance.toLocaleString()}</p>
+        <p className={balance >= 0 ? "balance-amount" : "expense-amount"}>
+          {balance >= 0 ? "+" : "-"}${Math.abs(balance).toLocaleString()}
+        </p>
       </div>
     </div>
   );
