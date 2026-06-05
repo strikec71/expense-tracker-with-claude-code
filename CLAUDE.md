@@ -16,12 +16,14 @@ Node.js is installed via Homebrew at `/opt/homebrew/bin/node`. If `npm` is not o
 
 ## Architecture
 
-This is a single-file React app (`src/App.jsx`) with no routing, no backend, and no persistence — all state is in-memory via `useState`.
+React + Vite app with no routing, no backend, and no persistence — all state is in-memory via `useState`.
 
-**Known bugs (intentional, part of a course):**
-- `amount` is stored as a string, so `reduce` over amounts uses string concatenation instead of numeric addition — totals display incorrectly.
-- "Freelance Work" seed data is marked `type: "expense"` but `category: "salary"`, which is inconsistent.
+**Component tree:**
+- `App` — holds the `transactions` array (the only shared state) and the static `categories` constant. Passes data down; never reads filter or form state.
+  - `Summary` — receives `transactions`, computes `totalIncome`, `totalExpenses`, and `balance` internally.
+  - `TransactionForm` — owns its own form state (`description`, `amount`, `type`, `category`). Calls `onAdd(transaction)` prop on submit.
+  - `TransactionList` — owns filter state (`filterType`, `filterCategory`). Receives `transactions` and `categories` as props; derives `filtered` locally.
 
-**State shape:** A single `transactions` array holds all records. Each transaction has `{ id, description, amount, type, category, date }`. Filters (`filterType`, `filterCategory`) are derived client-side from this array.
+**Transaction shape:** `{ id, description, amount: number, type: "income"|"expense", category, date }`. `amount` is always a number — `parseFloat` is applied on form submit.
 
 **Styling:** Plain CSS in `src/App.css` and `src/index.css`. CSS classes `income-amount`, `expense-amount`, and `balance-amount` control color-coded display in both the summary cards and the transaction table.
